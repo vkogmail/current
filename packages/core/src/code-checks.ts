@@ -552,18 +552,12 @@ export function checkFigmaPropParity(facts: CodeFacts): CheckResult {
   if (facts.figmaPropertyNames.length === 0) {
     return { answer: 'N/A', evidence: 'Figma component declares no properties or variants' };
   }
-<<<<<<< HEAD
   const codeProps = new Set(
     collectCodePropNames(facts.ast, facts.componentName, relatedScriptAsts(facts.related)).map(normalisePropName),
   );
-  const missing = facts.figmaPropertyNames.filter(
-    (p) => !codeProps.has(normalisePropName(p)),
-=======
-  const codeProps = new Set(collectCodePropNames(facts.ast, facts.componentName).map(normalisePropName));
   const defs = facts.figmaPropertyDefinitions ?? {};
   const stateOnly = facts.figmaPropertyNames.filter(
     (p) => !codeProps.has(normalisePropName(p)) && isPointerStateVariant(defs[p]),
->>>>>>> fix/co9-skip-interaction-state-variant
   );
   const compared = facts.figmaPropertyNames.filter((p) => !stateOnly.includes(p));
   const note =
