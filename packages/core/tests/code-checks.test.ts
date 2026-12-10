@@ -214,6 +214,9 @@ export const Button = ({ size }: ButtonProps) => <button />;
 `;
     const r = check(facts(own, { figmaPropertyNames: ['Loading#3:4'], related: sibling(iface) }));
     expect(r.answer).toBe('No');
+  });
+});
+
 describe('code.figma-prop-parity: pointer-state variants', () => {
   const check = CODE_CHECKS['code.figma-prop-parity'];
   const src = `
